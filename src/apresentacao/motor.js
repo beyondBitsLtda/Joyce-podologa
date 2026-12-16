@@ -368,7 +368,10 @@ export function criarApresentacao(config) {
   function sair() {
     encerrada = true;
     limparDestaque();
-    corpo.classList.remove('apr-ligada', 'apr-capa-ligada');
+    corpo.classList.remove('apr-ligada', 'apr-capa-ligada', 'apr-abertura-ligada');
+    // Esc durante a abertura: sem isto o app ficava desfocado para sempre,
+    // porque o desfoque da abertura só saía pelo botão "Começar".
+    (document.querySelector(config.raiz) ?? document.body).classList.remove('apr-voo', 'apr-voo--saindo');
     painel.remove();
     capa.remove();
     document.removeEventListener('keydown', aoTeclar);
@@ -430,7 +433,7 @@ export function criarApresentacao(config) {
 
     setTimeout(() => {
       bloco.classList.add('assentada');
-      if (!rapido) raiz.classList.add('apr-voo--saindo');
+      if (!rapido && !encerrada) raiz.classList.add('apr-voo--saindo');
     }, rapido ? 0 : 120);
   }
 
@@ -439,7 +442,13 @@ export function criarApresentacao(config) {
   const limite = Date.now() + (config.esperaMaxima ?? 20000);
   esperar(
     () => config.pronto?.() !== false || Date.now() > limite,
-    () => (passos[0]?.tipo === 'abertura' ? abrir() : mostrar(0)),
+    () => {
+      // Esc apertado antes de a abertura aparecer: a apresentação já foi
+      // encerrada, e abrir agora desfocaria o app sem botão para sair.
+      if (encerrada) return;
+      if (passos[0]?.tipo === 'abertura') abrir();
+      else mostrar(0);
+    },
     400
   );
 

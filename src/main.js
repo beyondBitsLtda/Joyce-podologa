@@ -9,7 +9,7 @@
 // PRIMEIRA LINHA, de propósito: com ?apresentacao na URL, este módulo precisa
 // semear a sessão e trocar o fetch ANTES de lib/supabase.js ser avaliado.
 // Importado depois, a primeira tela da apresentação abriria com dados reais.
-import { apresentando } from './apresentacao/preparar.js';
+import { comRoteiro } from './apresentacao/preparar.js';
 import './styles/index.css';
 import { iniciarApp } from './app.js';
 
@@ -49,7 +49,8 @@ function registrarServiceWorker() {
  * separado do pacote, que ninguém baixa no uso normal do sistema.
  */
 async function abrirApresentacao() {
-  if (!apresentando) return;
+  // No modo de teste o servidor também é simulado, mas sem roteiro na frente.
+  if (!comRoteiro) return;
 
   try {
     const { iniciarApresentacao } = await import('./apresentacao/roteiro.js');

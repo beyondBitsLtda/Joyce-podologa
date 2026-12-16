@@ -10,6 +10,7 @@ import { h, montar } from '../lib/dom.js';
 import { config } from '../config.js';
 import { marca } from '../components/logo.js';
 import * as auth from '../data/auth.repo.js';
+import { LOGIN_DE_TESTE, entrarEmModoTeste } from '../apresentacao/preparar.js';
 
 export function viewLogin({ navegar, mostrarToast }) {
   let enviando = false;
@@ -46,6 +47,17 @@ export function viewLogin({ navegar, mostrarToast }) {
     if (enviando) return;
 
     erroEl.hidden = true;
+
+    // Só existe em `npm run dev` (ver apresentacao/preparar.js).
+    if (
+      import.meta.env.DEV &&
+      email.value.trim().toLowerCase() === LOGIN_DE_TESTE.email &&
+      senha.value === LOGIN_DE_TESTE.senha
+    ) {
+      entrarEmModoTeste();
+      return;
+    }
+
     enviando = true;
     botao.disabled = true;
     botao.textContent = 'Entrando…';
@@ -123,6 +135,18 @@ export function viewLogin({ navegar, mostrarToast }) {
             'Esqueci minha senha'
           )
         ),
+
+        import.meta.env.DEV
+          ? h(
+              'p',
+              { class: 'login__texto' },
+              'Ambiente local: entre com ',
+              h('strong', null, LOGIN_DE_TESTE.email),
+              ' e a senha ',
+              h('strong', null, LOGIN_DE_TESTE.senha),
+              ' para testar com dados fictícios.'
+            )
+          : null,
 
         h(
           'p',

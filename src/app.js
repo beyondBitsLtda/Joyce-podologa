@@ -8,6 +8,7 @@ import { sidebar, tabbar, mostraTabbar } from './components/layout.js';
 import * as auth from './data/auth.repo.js';
 import * as rascunhoLocal from './data/drafts.local.js';
 import * as anamnesesRepo from './data/anamneses.repo.js';
+import { emTeste, encerrarModoTeste } from './apresentacao/preparar.js';
 
 import { viewLogin } from './views/login.view.js';
 import { viewHome } from './views/home.view.js';
@@ -103,6 +104,15 @@ export async function iniciarApp(raiz) {
     rascunhoLocal.limpar();
     await auth.sair();
     perfil = null;
+
+    // Modo de teste: recarrega, para a próxima entrada falar com o servidor
+    // de verdade em vez do simulado.
+    if (emTeste) {
+      encerrarModoTeste();
+      window.location.assign('/login');
+      return;
+    }
+
     navegar('/login', { substituir: true });
   }
 

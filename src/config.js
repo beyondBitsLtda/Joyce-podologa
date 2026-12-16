@@ -37,6 +37,9 @@ export const config = {
   /** Nome da clínica que usa o sistema — este sim varia por instalação. */
   clinica: {
     nome: import.meta.env.VITE_CLINIC_NAME || 'Joyce Freitas Podologia',
+    // WhatsApp que aparece no pé dos avisos. É o ponto de partida: quem monta
+    // o aviso pode trocar na própria tela, e a troca fica guardada no aparelho.
+    whatsapp: import.meta.env.VITE_CLINIC_WHATSAPP || '',
   },
 
   /**

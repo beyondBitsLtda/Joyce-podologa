@@ -35,6 +35,11 @@
      Verificar com qualquer medidor de contraste ao alterar. */
   --verde-vivo: #4a8a63;
   --verde-brilho: #6fae84;
+  /* Verde de destaque SOBRE superfície escura: a barra de carregamento da
+     abertura e as artes dos avisos (lib/arte-aviso.js). Sobre o verde noite
+     dá 7:1 — legível de relance num status de WhatsApp. Sobre fundo claro
+     não passa em contraste; lá o destaque é --verde. */
+  --verde-luz: #7ebe96;
 
   /* --- Superfícies --------------------------------------------------------- */
   /* Off-white da marca. Substitui o cinza-esverdeado anterior. */

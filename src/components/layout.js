@@ -8,7 +8,14 @@
  */
 
 import { h } from '../lib/dom.js';
-import { iconeInicio, iconeAgenda, iconePacientes, iconeEquipe, iconeManual } from './icons.js';
+import {
+  iconeInicio,
+  iconeAgenda,
+  iconePacientes,
+  iconeAvisos,
+  iconeEquipe,
+  iconeManual,
+} from './icons.js';
 import { iniciais } from '../lib/format.js';
 import { marca } from './logo.js';
 import { config } from '../config.js';
@@ -18,6 +25,8 @@ const DESTINOS = [
   { rota: '/inicio', rotulo: 'Início', icone: iconeInicio },
   { rota: '/agenda', rotulo: 'Agenda', icone: iconeAgenda },
   { rota: '/pacientes', rotulo: 'Pacientes', icone: iconePacientes },
+  // Sem dado de paciente: aberto a todos os perfis, recepção incluída.
+  { rota: '/avisos', rotulo: 'Avisos', icone: iconeAvisos },
   { rota: '/equipe', rotulo: 'Equipe', icone: iconeEquipe, soAdmin: true },
   { rota: '/manual', rotulo: 'Manual', icone: iconeManual },
 ];

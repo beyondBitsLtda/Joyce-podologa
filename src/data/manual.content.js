@@ -394,6 +394,58 @@ export const MANUAL = [
   },
 
   {
+    id: 'avisos',
+    titulo: 'Avisos para o WhatsApp',
+    blocos: [
+      {
+        tipo: 'p',
+        texto:
+          'Monta a imagem de um aviso com as cores da clínica, pronta para postar no status ou mandar ' +
+          'numa conversa. Qualquer pessoa da equipe pode usar: a tela não mostra dado de paciente.',
+      },
+      {
+        tipo: 'imagem',
+        arquivo: 'avisos.jpg',
+        legenda: 'À esquerda você preenche; à direita aparece a imagem do jeito que vai sair.',
+      },
+      {
+        tipo: 'lista',
+        itens: [
+          'Aviso — um recado em destaque, como "Última semana de atendimento".',
+          'Atendimento até — o último dia antes de uma pausa, com o dia em destaque num calendário.',
+          'Horários livres — as vagas dos próximos dias, dia por dia.',
+        ],
+      },
+      {
+        tipo: 'passos',
+        itens: [
+          'Escolha o tipo de aviso.',
+          'Ajuste o texto. Para quebrar a linha do título num ponto certo, aperte Enter.',
+          'Em "Horários livres", adicione os dias e os horários. Toque num horário para marcá-lo como ' +
+            'reservado: ele sai riscado na imagem.',
+          'Escolha o fundo: o verde da marca, o claro ou uma das fotos.',
+          'Escolha o formato: Status (vertical, tela cheia) ou Post (para conversa e feed).',
+          'Confira o número do WhatsApp. Ele vai no rodapé da imagem.',
+          'Toque em Compartilhar, escolha o WhatsApp e depois "Meu status" ou a conversa.',
+        ],
+      },
+      {
+        tipo: 'nota',
+        texto:
+          'Se o aparelho não oferecer o Compartilhar, use "Baixar imagem" e envie pela galeria. No ' +
+          'computador, "Copiar" e depois colar (Ctrl+V) na conversa do WhatsApp Web também funciona.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'O que você digitou fica guardado neste aparelho para a próxima vez. "Restaurar exemplo" ' +
+          'volta o texto do tipo escolhido ao modelo inicial. Se a data do aviso já passou, a tela avisa ' +
+          'antes de você postar.',
+      },
+    ],
+  },
+
+  {
     id: 'equipe',
     titulo: 'A equipe e os acessos',
     blocos: [

@@ -281,7 +281,8 @@
     box-shadow var(--transicao);
 }
 
-.aba[aria-selected='true'] {
+.aba[aria-selected='true'],
+.aba[aria-checked='true'] {
   color: var(--superficie);
   background: var(--grad-primario);
   border-color: transparent;
@@ -1276,4 +1277,525 @@
   margin-top: var(--esp-3);
   padding-top: var(--esp-3);
   border-top: 1px solid var(--divisoria);
+}
+
+/* =============================================================================
+   Avisos para o WhatsApp
+   =============================================================================
+   Formulário à esquerda e prévia à direita, presa na tela enquanto se rola.
+   No celular a prévia sobe para o topo e os botões descem para uma barra que
+   acompanha a rolagem.
+   ========================================================================== */
+
+.avisos {
+  display: grid;
+  gap: var(--esp-5);
+  align-items: start;
+}
+
+.avisos__subtitulo {
+  max-width: 560px;
+  font-size: var(--texto-md);
+  line-height: 1.5;
+  color: var(--texto-secundario);
+}
+
+.avisos__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  min-width: 0;
+}
+
+.avisos__secao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  padding: 18px;
+}
+
+.avisos__secao-topo {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.avisos__secao-titulo {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: var(--texto-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.avisos__passo {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--verde);
+}
+
+.avisos__campos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+
+.avisos__area {
+  min-height: 78px;
+}
+
+/* --- Tipo de aviso ------------------------------------------------------- */
+
+.avisos-modelos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--esp-2);
+}
+
+.avisos-modelo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+  min-height: var(--alvo-toque);
+  padding: 12px;
+  text-align: left;
+  background: var(--superficie);
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio-md);
+  transition:
+    border-color var(--transicao),
+    box-shadow var(--transicao),
+    background var(--transicao);
+}
+
+.avisos-modelo:hover {
+  border-color: var(--verde-borda);
+  box-shadow: var(--sombra-1);
+}
+
+.avisos-modelo[aria-checked='true'] {
+  background: var(--verde-fundo-sutil);
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgb(63 107 82 / 12%);
+}
+
+.avisos-modelo__icone {
+  display: flex;
+  margin-bottom: 4px;
+  color: var(--verde);
+}
+
+.avisos-modelo__nome {
+  font-size: var(--texto-md);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--texto);
+}
+
+.avisos-modelo__detalhe {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--texto-secundario);
+}
+
+/* --- Dias e horários ----------------------------------------------------- */
+
+.dias {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dia {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: var(--fundo-painel);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-lg);
+}
+
+.dia--passou {
+  border-color: var(--aviso-borda);
+  background: var(--aviso-fundo);
+}
+
+.dia__topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+.dia__data {
+  width: auto;
+  height: var(--alvo-toque);
+}
+
+.dia__semana {
+  flex: 1;
+  font-size: var(--texto-sm);
+  color: var(--texto-secundario);
+}
+
+.dia__remover {
+  min-height: var(--alvo-toque);
+  font-size: var(--texto-sm);
+}
+
+.dia__aviso {
+  font-size: var(--texto-sm);
+  font-weight: 500;
+  color: var(--aviso-texto);
+}
+
+.dia__horarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  align-items: center;
+}
+
+/* Horário livre é verde cheio, como na arte; reservado fica vazado e
+   riscado — o mesmo código visual nos dois lugares. */
+.horario {
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+  background: var(--grad-primario);
+  border: 1px solid transparent;
+  border-radius: var(--raio-pill);
+  box-shadow: var(--sombra-verde);
+}
+
+.horario--preenchido {
+  color: var(--texto-apagado);
+  background: var(--superficie);
+  border-color: var(--borda-campo);
+  box-shadow: none;
+}
+
+.horario__alternar {
+  min-height: var(--alvo-toque);
+  padding: 0 4px 0 16px;
+  font-size: var(--texto-md);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+.horario--preenchido .horario__alternar {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.horario__remover {
+  width: 36px;
+  min-height: var(--alvo-toque);
+  font-size: 19px;
+  line-height: 1;
+  color: inherit;
+  background: none;
+  border: none;
+  opacity: 0.75;
+}
+
+.horario__remover:hover {
+  opacity: 1;
+}
+
+.dia__novo {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dia__hora {
+  width: 118px;
+  height: var(--alvo-toque);
+  padding: 0 10px;
+}
+
+.dia__incluir {
+  min-height: var(--alvo-toque);
+  padding: 0 14px;
+  font-size: var(--texto-md);
+}
+
+.dias__adicionar {
+  align-self: flex-start;
+}
+
+/* --- Fundos -------------------------------------------------------------- */
+
+/* Rolagem lateral no celular: são várias opções, e uma grade empurraria o
+   resto do formulário para baixo. */
+.avisos-fundos {
+  display: flex;
+  gap: 10px;
+  padding: 4px 2px 8px;
+  margin: -4px -2px -8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.avisos-fundo {
+  position: relative;
+  flex: none;
+  width: 76px;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: var(--superficie-2);
+  border: none;
+  border-radius: var(--raio-sm);
+  box-shadow: var(--sombra-1);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    outline-color var(--transicao),
+    transform var(--transicao);
+}
+
+.avisos-fundo:hover {
+  transform: translateY(-2px);
+}
+
+.avisos-fundo[aria-checked='true'] {
+  outline-color: var(--verde);
+}
+
+/* Selo de "escolhido": a borda sozinha some sobre uma foto escura. */
+.avisos-fundo[aria-checked='true']::after {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  content: '✓';
+  background: var(--verde);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgb(17 28 21 / 30%);
+}
+
+.avisos-fundo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avisos-fundo--textura {
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 6%) 0 2px, transparent 2px 6px),
+    radial-gradient(circle at 85% 18%, rgb(111 174 132 / 75%), transparent 55%),
+    radial-gradient(circle at 10% 85%, rgb(74 138 99 / 70%), transparent 60%),
+    var(--grad-sidebar);
+}
+
+.avisos-fundo--papel {
+  background:
+    linear-gradient(-22deg, var(--verde-profundo) 0 18%, transparent 18%),
+    linear-gradient(180deg, var(--fundo-painel), var(--fundo-app));
+}
+
+.avisos-fundo__rotulo {
+  position: absolute;
+  inset: auto 0 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.avisos-fundo--textura .avisos-fundo__rotulo {
+  color: #fff;
+}
+
+.avisos-fundo--papel .avisos-fundo__rotulo {
+  top: 8px;
+  bottom: auto;
+  color: var(--verde-escuro);
+}
+
+/* --- Formato ------------------------------------------------------------- */
+
+.avisos-formatos {
+  max-width: none;
+}
+
+.avisos-formato {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+}
+
+.avisos-formato__nome {
+  font-weight: 600;
+}
+
+.avisos-formato__detalhe {
+  font-size: 11.5px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+/* --- Prévia -------------------------------------------------------------- */
+
+.avisos__previa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  align-items: center;
+  min-width: 0;
+}
+
+/* A prévia dentro de um aparelho, como nas páginas do manual da marca: quem
+   olha entende de cara que aquilo é o que vai aparecer no celular. */
+.avisos__moldura {
+  width: 100%;
+  max-width: 360px;
+  padding: 9px;
+  background: var(--grad-escuro);
+  border-radius: 34px;
+  box-shadow: var(--sombra-3);
+}
+
+.avisos__tela {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--verde-noite);
+  border-radius: 26px;
+}
+
+.avisos__alertas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  width: 100%;
+  max-width: 360px;
+}
+
+.avisos__alertas:empty {
+  display: none;
+}
+
+.avisos__alerta {
+  padding: 10px 14px;
+  font-size: var(--texto-sm);
+  line-height: 1.45;
+  color: var(--aviso-texto);
+}
+
+.avisos__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  width: 100%;
+  max-width: 360px;
+}
+
+.avisos__acoes .avisos__principal {
+  flex: 1 1 100%;
+}
+
+.avisos__acoes .btn--secundario {
+  flex: 1;
+}
+
+.avisos__dica {
+  max-width: 340px;
+  font-size: var(--texto-sm);
+  line-height: 1.5;
+  color: var(--texto-secundario);
+  text-align: center;
+}
+
+/* Barra do celular: presa ao pé da área rolável, acima da barra de abas. */
+.avisos__barra {
+  position: sticky;
+  bottom: calc(-1 * var(--esp-5));
+  z-index: 5;
+  display: flex;
+  gap: var(--esp-2);
+  padding: var(--esp-3) 0 var(--esp-5);
+  margin-top: calc(-1 * var(--esp-2));
+  background: linear-gradient(180deg, transparent, var(--fundo-painel) 30%);
+}
+
+.avisos__barra .avisos__principal {
+  flex: 1;
+}
+
+.avisos__icone {
+  width: 52px;
+  min-height: 52px;
+}
+
+@media (width < 900px) {
+  /* A prévia vem antes do formulário, num tamanho que deixa ver o começo
+     dele sem rolar. */
+  .avisos__previa {
+    order: -1;
+  }
+
+  .avisos__moldura {
+    max-width: min(300px, calc(52dvh * 9 / 16 + 18px));
+  }
+
+  .avisos__moldura[data-formato='post'] {
+    max-width: min(340px, calc(52dvh * 4 / 5 + 18px));
+  }
+}
+
+@media (width >= 900px) {
+  .avisos {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+
+  .avisos__previa {
+    position: sticky;
+    top: 0;
+  }
+
+  .avisos-fundos {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+
+@media (width < 420px) {
+  .avisos-modelos {
+    grid-template-columns: 1fr;
+  }
+
+  .avisos-modelo {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 12px;
+    align-items: center;
+  }
+
+  .avisos-modelo__icone {
+    grid-row: span 2;
+    margin: 0;
+  }
 }

@@ -10,7 +10,7 @@ fazer nela.
 A versão ilustrada, com as imagens de cada tela, está dentro do próprio
 sistema, no item Manual do menu.
 
-Gerado em 24/10/2026. Desenvolvido por Beyond Bits.
+Gerado em 16/12/2026. Desenvolvido por Beyond Bits.
 
 ----------------------------------------------------------------------------
 O QUE TEM AQUI
@@ -27,9 +27,10 @@ O QUE TEM AQUI
    9. Termo e assinatura
   10. A evolução de cada sessão
   11. Fotos, exames e documentos
-  12. A equipe e os acessos
-  13. Instalar no celular
-  14. Quando alguma coisa dá errado
+  12. Avisos para o WhatsApp
+  13. A equipe e os acessos
+  14. Instalar no celular
+  15. Quando alguma coisa dá errado
 
 
 ============================================================================
@@ -315,7 +316,46 @@ quando for o caso, à sessão em que foi feito.
 
 
 ============================================================================
-12. A EQUIPE E OS ACESSOS
+12. AVISOS PARA O WHATSAPP
+============================================================================
+
+Monta a imagem de um aviso com as cores da clínica, pronta para postar no
+status ou mandar numa conversa. Qualquer pessoa da equipe pode usar: a tela
+não mostra dado de paciente.
+
+  [ imagem: À esquerda você preenche; à direita aparece a imagem do jeito que vai sair. ]
+
+  . Aviso — um recado em destaque, como "Última semana de atendimento".
+  . Atendimento até — o último dia antes de uma pausa, com o dia em destaque
+    num calendário.
+  . Horários livres — as vagas dos próximos dias, dia por dia.
+
+  1. Escolha o tipo de aviso.
+  2. Ajuste o texto. Para quebrar a linha do título num ponto certo, aperte
+     Enter.
+  3. Em "Horários livres", adicione os dias e os horários. Toque num horário
+     para marcá-lo como reservado: ele sai riscado na imagem.
+  4. Escolha o fundo: o verde da marca, o claro ou uma das fotos.
+  5. Escolha o formato: Status (vertical, tela cheia) ou Post (para conversa
+     e feed).
+  6. Confira o número do WhatsApp. Ele vai no rodapé da imagem.
+  7. Toque em Compartilhar, escolha o WhatsApp e depois "Meu status" ou a
+     conversa.
+
+  --------------------------------------------------------------------------
+  OBSERVAÇÃO
+  Se o aparelho não oferecer o Compartilhar, use "Baixar imagem" e envie
+  pela galeria. No computador, "Copiar" e depois colar (Ctrl+V) na conversa
+  do WhatsApp Web também funciona.
+  --------------------------------------------------------------------------
+
+O que você digitou fica guardado neste aparelho para a próxima vez.
+"Restaurar exemplo" volta o texto do tipo escolhido ao modelo inicial. Se a
+data do aviso já passou, a tela avisa antes de você postar.
+
+
+============================================================================
+13. A EQUIPE E OS ACESSOS
 ============================================================================
 
 Esta tela aparece só para quem é administradora.
@@ -352,7 +392,7 @@ dela — que é o que dá valor ao registro. Dá para religar depois.
 
 
 ============================================================================
-13. INSTALAR NO CELULAR
+14. INSTALAR NO CELULAR
 ============================================================================
 
 Dá para colocar o Podaris na tela inicial do celular, como um aplicativo.
@@ -372,7 +412,7 @@ Ele abre em tela cheia, sem a barra de endereço do navegador.
 
 
 ============================================================================
-14. QUANDO ALGUMA COISA DÁ ERRADO
+15. QUANDO ALGUMA COISA DÁ ERRADO
 ============================================================================
 
   . "E-mail ou senha incorretos" — confira o e-mail e tente de novo.

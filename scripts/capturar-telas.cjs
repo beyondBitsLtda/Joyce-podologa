@@ -108,6 +108,14 @@ const QUALIDADE = 86;
     { nome: 'anamnese-diagnostico', rota: `/ficha/${AN1}?etapa=9`, titulo: 'Diagnóstico e conduta' },
     { nome: 'evolucao-nova', rota: `/pacientes/${P1}/evolucao/nova`, titulo: 'Nova evolução' },
     { nome: 'evolucao-detalhe', rota: `/pacientes/${P1}/evolucao/${EV1}`, titulo: 'Evolução assinada' },
+    {
+      nome: 'avisos',
+      rota: '/avisos',
+      titulo: 'Avisos para o WhatsApp',
+      // A tela abre no tipo "Aviso", sem número: a imagem sairia sem rodapé e
+      // sem os horários, que é o que mais precisa de explicação.
+      local: { 'avisos.v1': { modelo: 'horarios', fundo: 'massagem', formato: 'status', whatsapp: '31988208738' } },
+    },
     { nome: 'equipe', rota: '/equipe', titulo: 'Equipe' },
     { nome: 'manual', rota: '/manual', titulo: 'O próprio manual' },
   ];
@@ -205,6 +213,12 @@ const QUALIDADE = 86;
             })
           );
         }, PERFIL.id);
+      }
+
+      if (tela.local) {
+        await pagina.addInitScript((itens) => {
+          for (const [chave, valor] of Object.entries(itens)) localStorage.setItem(chave, JSON.stringify(valor));
+        }, tela.local);
       }
 
       try {

@@ -67,6 +67,40 @@ export const iconeEquipe = (props = {}) =>
     s('path', { d: 'M16.5 6.2a3 3 0 010 5.6M18 14.9c1.6.8 2.5 2.4 2.5 4.6' })
   );
 
+/** Megafone: avisos para o WhatsApp. */
+export const iconeAvisos = (props = {}) =>
+  base(
+    props,
+    s('path', { d: 'M4 10.2v3.6a1 1 0 001 1h2.2L14 19V5L7.2 9.2H5a1 1 0 00-1 1z' }),
+    s('path', { d: 'M7.5 15l1.4 4.3' }),
+    s('path', { d: 'M17.5 9.2a3.6 3.6 0 010 5.6' })
+  );
+
+export const iconeRelogio = (props = {}) =>
+  base(props, s('circle', { cx: 12, cy: 12, r: 8.5 }), s('path', { d: 'M12 7.5V12l3 2' }));
+
+export const iconeCompartilhar = (props = {}) =>
+  base(
+    { tamanho: 18, espessura: 1.9, ...props },
+    s('circle', { cx: 18, cy: 5.5, r: 2.6 }),
+    s('circle', { cx: 6, cy: 12, r: 2.6 }),
+    s('circle', { cx: 18, cy: 18.5, r: 2.6 }),
+    s('path', { d: 'M8.4 13.3l7.2 4M15.6 6.8l-7.2 4' })
+  );
+
+export const iconeBaixar = (props = {}) =>
+  base(
+    { tamanho: 18, espessura: 1.9, ...props },
+    s('path', { d: 'M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14' })
+  );
+
+export const iconeCopiar = (props = {}) =>
+  base(
+    { tamanho: 18, espessura: 1.9, ...props },
+    s('rect', { x: 8.5, y: 8.5, width: 11, height: 11, rx: 2.5 }),
+    s('path', { d: 'M15.5 8.5V6A1.5 1.5 0 0014 4.5H6A1.5 1.5 0 004.5 6v8A1.5 1.5 0 006 15.5h2.5' })
+  );
+
 export const iconeManual = (props = {}) =>
   base(
     props,

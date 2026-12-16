@@ -25,6 +25,7 @@ Geradas por `scripts/capturar-telas.cjs`.
 | 12 | Evolução assinada, com sinais vitais | [ver](telas/desktop-12-evolucao-detalhe.png) | [ver](telas/celular-12-evolucao-detalhe.png) |
 | 13 | Novo agendamento | [ver](telas/desktop-13-agendamento-novo.png) | [ver](telas/celular-13-agendamento-novo.png) |
 | 14 | Cadastro de paciente, com busca por CEP | [ver](telas/desktop-14-paciente-novo.png) | [ver](telas/celular-14-paciente-novo.png) |
+| 15 | Avisos para o WhatsApp — a arte do status montada com a identidade da clínica | [ver](telas/desktop-15-avisos.png) | [ver](telas/celular-15-avisos.png) |
 
 ## Sugestão de ordem para apresentar
 
@@ -35,6 +36,10 @@ Geradas por `scripts/capturar-telas.cjs`.
    mostra os motivos e deixa a decisão com ela
 5. **Termo e assinatura** (08) — autorização colhida no aparelho
 6. **Evolução assinada** (12) — registro que não se altera depois
+
+Exemplos das imagens que a tela de avisos gera, nos três tipos, fundos e
+formatos, estão em [avisos-exemplos/](avisos-exemplos/) — a visão geral é
+`00-visao-geral.jpg`.
 
 As versões de celular valem para mostrar que o sistema é usado ao lado da
 cadeira, não só no computador da recepção.

@@ -22,6 +22,7 @@ import { viewFormEvolucao } from './views/evolution-form.view.js';
 import { viewDetalheEvolucao } from './views/evolution-detail.view.js';
 import { viewEquipe } from './views/users.view.js';
 import { viewManual } from './views/manual.view.js';
+import { viewAvisos } from './views/avisos.view.js';
 
 /** Rotas acessíveis sem sessão. */
 const PUBLICAS = ['/login'];
@@ -55,6 +56,7 @@ export async function iniciarApp(raiz) {
     '/ficha/:id': viewWizard,
     '/ficha/:id/concluida': viewConcluida,
     '/equipe': viewEquipe,
+    '/avisos': viewAvisos,
     '/manual': viewManual,
   });
 
@@ -260,6 +262,7 @@ function tituloDaRota(padrao) {
       '/ficha/:id': 'Ficha de anamnese',
       '/ficha/:id/concluida': 'Ficha concluída',
       '/equipe': 'Equipe',
+      '/avisos': 'Avisos para o WhatsApp',
       '/manual': 'Manual de uso',
     }[padrao] ?? 'Prontuário'
   );
